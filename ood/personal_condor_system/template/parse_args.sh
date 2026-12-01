@@ -21,7 +21,7 @@ Options:
 EOF
 }
 
-BASE_DIR="${BASE_DIR:-/scratch/$USER}" # only used for a fresh install
+BASE_DIR="${BASE_DIR:-/scratch/${USER:-$(id -un)}}" # only used for a fresh install
 REUSE_AP="${REUSE_AP:-1}"
 LAUNCH_EP="${LAUNCH_EP:-0}"
 

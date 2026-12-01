@@ -12,7 +12,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-BASE_DIR_DEFAULT="/scratch/$USER"
+BASE_DIR_DEFAULT="/scratch/${USER:-$(id -un)}"
 
 usage() {
     cat <<EOF
