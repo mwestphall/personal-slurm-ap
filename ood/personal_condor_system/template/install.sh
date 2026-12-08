@@ -63,7 +63,6 @@ mkdir -p "$BASE_DIR"
 
 # --- Fetch the HTCondor tarball ------------------------------------------
 TARBALL_PATH="$BASE_DIR/condor.tar.gz"
-CONDOR_VERSION="25.15.15"
 if [ ! -f "$TARBALL_PATH" ]; then
     # Detect this host's EL major version.
     if [ ! -r /etc/os-release ]; then
@@ -86,14 +85,13 @@ if [ ! -f "$TARBALL_PATH" ]; then
             exit 1
             ;;
     esac
-    TARBALL_URL="https://htcss-downloads.chtc.wisc.edu/tarball/25.x/$CONDOR_VERSION/snapshot/condor-$CONDOR_VERSION-x86_64_AlmaLinux$EL_VERSION-stripped.tar.gz"
-    echo "==> Downloading $TARBALL_URL to $TARBALL_PATH"
-    if ! curl -fsSL -o "$TARBALL_PATH.part" "$TARBALL_URL"; then
-        rm -f "$TARBALL_PATH.part"
-        echo "error: failed to download $TARBALL_URL" >&2
+    echo "==> Downloading latest htcondor to $TARBALL_PATH"
+    if ! curl -fsSL https://get.htcondor.org | /bin/bash -s -- --download; then
+        echo "error: failed to download latest htcondor" >&2
         exit 1
     fi
-    mv "$TARBALL_PATH.part" "$TARBALL_PATH"
+    # get.htcondor.org invariably downloads to the current working directory
+    mv "./condor.tar.gz" "$TARBALL_PATH"
 fi
 
 # Use a randomly-suffixed install directory.
